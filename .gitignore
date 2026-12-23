@@ -1,0 +1,13 @@
+*
+
+!include/
+!include/*
+
+!src/
+!src/*
+
+!.dockerignore
+!.gitignore
+!Dockerfile
+!Makefile
+!README.md
