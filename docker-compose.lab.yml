@@ -1,0 +1,20 @@
+x-hop: &hop
+  image: debian:trixie-slim
+
+
+name: ping_lab
+networks:
+  lan_1:
+    config:
+      - subnet:
+        gateway:
+services:
+  ping:
+    
+  hop-1:
+  <<: *hop
+  hop-2:
+  <<: *hop
+  hop-3:
+  <<: *hop
+  dest:

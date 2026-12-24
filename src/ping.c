@@ -180,8 +180,13 @@ void get_options(int argc, char ** argv, t_ping_cfg * cfg) {
 
 }
 
-void checksum() {
+uint16_t checksum(uint16_t * icmp, int len) {
+    uint16_t cksm = 0;
 
+    for (int i = 0; i< len; i++) {
+        cksm += icmp[i];
+    }
+    return (~(cksm & 0xffff));
 }
 
 int main(int argc, char **argv) {
@@ -206,6 +211,8 @@ int main(int argc, char **argv) {
         .id = 0,
         .seq = 0
     };
+
+    icmp.chksum = checksum((uint16_t*)&icmp, sizeof icmp / sizeof(uint16_t));
     
     for (int i = 0; cnf.host[i]; i++) {
         struct sockaddr_in sin = {
